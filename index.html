@@ -3,73 +3,124 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026학년도 방과후학교 강사 만족도 조사 | 충남예술고등학교</title>
+<title>2026학년도 2학기 2분기 미술과 방과후학교 강사만족도 조사 | 충남예술고등학교</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Noto Sans KR',Apple SD Gothic Neo,sans-serif;background:#f4f6f9;color:#222;min-height:100vh}
-  header{background:#1a5276;color:#fff;padding:28px 20px 24px;text-align:center}
-  header h1{font-size:1.35rem;font-weight:700;letter-spacing:-0.01em;margin-bottom:6px}
+  header{background:#1a5276;color:#fff;padding:26px 20px 22px;text-align:center}
+  header h1{font-size:1.3rem;font-weight:700;letter-spacing:-0.01em;margin-bottom:6px}
   header p{font-size:0.85rem;opacity:0.8}
-  .notice{background:#ebf5fb;border-left:4px solid #2e86c1;margin:20px auto;max-width:820px;padding:14px 18px;border-radius:0 8px 8px 0;font-size:0.84rem;line-height:1.7;color:#1a5276}
+  .wrap{max-width:820px;margin:0 auto;padding:0 16px}
+  .target{background:#fff;border:2px solid #1a5276;border-radius:10px;padding:14px 16px;margin:20px 0 0;font-size:0.92rem;line-height:1.7;color:#1a2533}
+  .target b{color:#1a5276}
+  .target span{font-size:0.8rem;color:#777}
+  .notice{background:#ebf5fb;border-left:4px solid #2e86c1;margin:20px 0 16px;padding:14px 18px;border-radius:0 8px 8px 0;font-size:0.84rem;line-height:1.75;color:#1a5276}
   .notice strong{font-weight:700}
-  .step-row{display:flex;gap:10px;max-width:820px;margin:0 auto 24px;padding:0 16px;flex-wrap:wrap}
+  .deadline{display:flex;align-items:center;gap:10px;background:#fff4e5;border:1.5px solid #f5c48a;color:#8a4b08;border-radius:10px;padding:12px 16px;font-size:0.9rem;font-weight:700;margin-bottom:16px}
+  .deadline small{font-weight:500;color:#a8641c;margin-left:auto;font-size:0.8rem}
+  .closed{background:#fdecea;border-color:#f1a9a0;color:#a93226}
+  .step-row{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
   .step{flex:1;min-width:160px;background:#fff;border-radius:10px;border:1px solid #dce6ef;padding:12px 14px;display:flex;align-items:flex-start;gap:10px}
   .step-num{width:24px;height:24px;border-radius:50%;background:#2e86c1;color:#fff;font-size:0.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
   .step-text{font-size:0.82rem;line-height:1.5;color:#333}
   .step-text strong{display:block;font-weight:700;margin-bottom:2px;color:#1a5276}
-  .section{max-width:820px;margin:0 auto 28px;padding:0 16px}
-  .section-title{font-size:0.78rem;font-weight:700;color:#7f8c9a;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid #dce6ef}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+  .section{margin-bottom:26px}
+  .section-title{font-size:0.78rem;font-weight:700;color:#7f8c9a;letter-spacing:0.06em;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid #dce6ef}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
 
-  /* 공통 카드 */
-  .card{background:#fff;border:1.5px solid #dce6ef;border-radius:14px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s,transform .1s;cursor:pointer}
-  .card:hover{box-shadow:0 4px 14px rgba(0,0,0,0.10);transform:translateY(-2px)}
-  .avatar{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800}
-  .card-name{font-size:15px;font-weight:800;text-align:center;color:#1a2533;line-height:1.3;margin-top:2px}
-  .card-sub{font-size:13px;font-weight:700;text-align:center;line-height:1.4}
-  .card-btn{margin-top:5px;font-size:11px;padding:5px 14px;border-radius:20px;font-weight:700;transition:all .15s}
+  /* 전공(반) 선택 카드 */
+  .gcard{background:#fff;border:1.5px solid #dce6ef;border-radius:14px;padding:16px 14px;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;font-family:inherit;color:inherit;transition:border-color .15s,box-shadow .15s,transform .1s;position:relative}
+  .gcard:hover{box-shadow:0 4px 14px rgba(0,0,0,0.10);transform:translateY(-2px)}
+  .gcard:disabled{cursor:not-allowed;opacity:.5;transform:none;box-shadow:none}
+  .g-label{font-size:16px;font-weight:800;color:#1a2533}
+  .g-names{font-size:12.5px;line-height:1.5;color:#555}
+  .g-foot{display:flex;align-items:center;justify-content:space-between;margin-top:2px}
+  .g-count{font-size:12px;font-weight:700}
+  .g-btn{font-size:11px;padding:5px 12px;border-radius:20px;font-weight:700}
+  .g-done{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;background:#16a34a;color:#fff;padding:3px 9px;border-radius:20px}
 
-  /* ── 전공별 색상 테마 ── */
+  /* 전공별 색상 */
+  .m-design{--c:#1d4ed8;--bg:#eff6ff;--bd:#bfdbfe;--soft:#dbeafe}
+  .m-western{--c:#047857;--bg:#ecfdf5;--bd:#a7f3d0;--soft:#d1fae5}
+  .m-sculpture{--c:#c2410c;--bg:#fff7ed;--bd:#fed7aa;--soft:#ffedd5}
+  .m-korean{--c:#7e22ce;--bg:#faf5ff;--bd:#e9d5ff;--soft:#f3e8ff}
+  .m-drawing{--c:#be185d;--bg:#fdf2f8;--bd:#fbcfe8;--soft:#fce7f3}
+  .gcard{border-color:var(--bd)}
+  .gcard .g-count{color:var(--c)}
+  .gcard .g-btn{background:var(--bg);color:var(--c);border:1.5px solid var(--bd)}
+  .gcard:hover:not(:disabled){border-color:var(--c)}
+  .gcard:hover:not(:disabled) .g-btn{background:var(--c);color:#fff;border-color:var(--c)}
 
-  /* 디자인 : 파랑 */
-  .major-design{border-color:#bfdbfe}
-  .major-design .avatar{background:#dbeafe;color:#1d4ed8}
-  .major-design .card-sub{color:#1d4ed8}
-  .major-design .card-btn{background:#eff6ff;color:#1d4ed8;border:1.5px solid #bfdbfe}
-  .major-design:hover{border-color:#1d4ed8;box-shadow:0 4px 14px rgba(29,78,216,0.15)}
-  .major-design:hover .card-btn{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+  /* 설문 진행 화면 */
+  #survey{display:none;padding-bottom:40px}
+  .topbar{display:flex;align-items:center;gap:10px;margin:18px 0 12px;flex-wrap:wrap}
+  .back{background:#fff;border:1.5px solid #dce6ef;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;color:#1a5276}
+  .s-title{font-size:18px;font-weight:800;color:var(--c)}
+  .s-prog{margin-left:auto;font-size:13px;font-weight:700;color:#555}
+  .bar{height:8px;background:#e5eaf0;border-radius:8px;overflow:hidden;margin-bottom:14px}
+  .bar > i{display:block;height:100%;background:var(--c);width:0;transition:width .3s}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .chip{font-family:inherit;font-size:13px;font-weight:700;padding:7px 14px;border-radius:20px;border:1.5px solid var(--bd);background:#fff;color:#666;cursor:pointer}
+  .chip.cur{background:var(--c);color:#fff;border-color:var(--c)}
+  .chip.done{background:var(--soft);color:var(--c)}
+  .now{background:#fff;border:1.5px solid var(--bd);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+  .avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;background:var(--soft);color:var(--c);flex-shrink:0}
+  .now-txt{font-size:13px;color:#666}
+  .now-txt b{display:block;font-size:17px;color:#1a2533;margin-top:2px}
+  .newtab{margin-left:auto;font-size:12px;color:#1a5276;text-decoration:underline}
+  .frame{width:100%;height:calc(100vh - 220px);min-height:560px;border:1.5px solid #dce6ef;border-radius:12px;background:#fff}
+  .next-area{margin-top:14px;text-align:center}
+  .hint{font-size:13px;color:#777;margin-bottom:10px;line-height:1.6}
+  .hint.ok{color:#15803d;font-weight:700}
+  .next{font-family:inherit;font-size:16px;font-weight:800;padding:14px 28px;border-radius:12px;border:none;background:var(--c);color:#fff;cursor:pointer;width:100%;max-width:440px}
+  .next.pulse{animation:pulse 1.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.0)}50%{box-shadow:0 0 0 8px rgba(22,163,74,.25)}}
 
-  /* 서양화 : 에메랄드 */
-  .major-western{border-color:#a7f3d0}
-  .major-western .avatar{background:#d1fae5;color:#065f46}
-  .major-western .card-sub{color:#047857}
-  .major-western .card-btn{background:#ecfdf5;color:#047857;border:1.5px solid #a7f3d0}
-  .major-western:hover{border-color:#047857;box-shadow:0 4px 14px rgba(4,120,87,0.15)}
-  .major-western:hover .card-btn{background:#047857;color:#fff;border-color:#047857}
+  /* 완료 화면 */
+  #finish{display:none;text-align:center;padding:50px 16px 60px}
+  #finish .big{font-size:46px;margin-bottom:10px}
+  #finish h2{font-size:20px;color:#1a2533;margin-bottom:8px}
+  #finish p{font-size:14px;color:#666;line-height:1.7;margin-bottom:18px}
+  #finish ul{list-style:none;display:inline-flex;flex-direction:column;gap:6px;margin-bottom:24px;text-align:left}
+  #finish li{font-size:14px;font-weight:700;color:#15803d}
 
-  /* 조소 : 주황 */
-  .major-sculpture{border-color:#fed7aa}
-  .major-sculpture .avatar{background:#ffedd5;color:#c2410c}
-  .major-sculpture .card-sub{color:#c2410c}
-  .major-sculpture .card-btn{background:#fff7ed;color:#c2410c;border:1.5px solid #fed7aa}
-  .major-sculpture:hover{border-color:#c2410c;box-shadow:0 4px 14px rgba(194,65,12,0.15)}
-  .major-sculpture:hover .card-btn{background:#c2410c;color:#fff;border-color:#c2410c}
+  /* 드로잉 수강 여부 화면 */
+  #ask{display:none;padding:34px 16px 50px;text-align:center}
+  .ask-ok{display:inline-block;background:#dcfce7;color:#15803d;font-weight:800;font-size:14px;padding:7px 16px;border-radius:20px;margin-bottom:18px}
+  #ask h2{font-size:21px;color:#1a2533;margin-bottom:8px}
+  #ask .sub{font-size:14px;color:#666;margin-bottom:22px;line-height:1.6}
+  .yn{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+  .yn button{font-family:inherit;font-size:15px;font-weight:800;padding:14px 22px;border-radius:12px;cursor:pointer;min-width:200px;border:2px solid #fbcfe8;background:#fff;color:#be185d}
+  .yn button.on{background:#be185d;color:#fff;border-color:#be185d}
+  .yn button.no{border-color:#dce6ef;color:#555}
+  .yn button.no.on{background:#555;color:#fff;border-color:#555}
+  #drawPick{display:none;background:#fff;border:1.5px solid #fbcfe8;border-radius:14px;padding:18px 16px;max-width:520px;margin:0 auto}
+  #drawPick p{font-size:14px;font-weight:700;color:#be185d;margin-bottom:12px}
+  .picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+  .pick{display:flex;align-items:center;gap:8px;border:1.5px solid #fbcfe8;border-radius:10px;padding:11px 12px;font-size:15px;font-weight:700;cursor:pointer;color:#1a2533;background:#fdf2f8}
+  .pick input{width:18px;height:18px;accent-color:#be185d}
+  .startDraw{font-family:inherit;font-size:16px;font-weight:800;padding:14px 20px;border-radius:12px;border:none;background:#be185d;color:#fff;cursor:pointer;width:100%}
+  .startDraw:disabled{opacity:.4;cursor:not-allowed}
+  #finish .end{display:inline-block;background:#1a5276;color:#fff;font-weight:800;font-size:15px;padding:10px 22px;border-radius:10px;margin-bottom:22px}
+  #finish h3{font-size:13px;color:#7f8c9a;margin:10px 0 4px}
 
-  /* 한국화 : 보라 */
-  .major-korean{border-color:#e9d5ff}
-  .major-korean .avatar{background:#f3e8ff;color:#7e22ce}
-  .major-korean .card-sub{color:#7e22ce}
-  .major-korean .card-btn{background:#faf5ff;color:#7e22ce;border:1.5px solid #e9d5ff}
-  .major-korean:hover{border-color:#7e22ce;box-shadow:0 4px 14px rgba(126,34,206,0.15)}
-  .major-korean:hover .card-btn{background:#7e22ce;color:#fff;border-color:#7e22ce}
-
-  /* 드로잉 : 분홍 */
-  .major-drawing{border-color:#fbcfe8}
-  .major-drawing .avatar{background:#fce7f3;color:#be185d}
-  .major-drawing .card-sub{color:#be185d}
-  .major-drawing .card-btn{background:#fdf2f8;color:#be185d;border:1.5px solid #fbcfe8}
-  .major-drawing:hover{border-color:#be185d;box-shadow:0 4px 14px rgba(190,24,93,0.15)}
-  .major-drawing:hover .card-btn{background:#be185d;color:#fff;border-color:#be185d}
+  .guide{background:#fff;border:1.5px solid #dce6ef;border-radius:12px;padding:14px 16px 4px;margin-bottom:22px}
+  .guide-h{font-size:0.95rem;font-weight:800;color:#1a5276;margin-bottom:6px}
+  .guide-t{font-size:0.88rem;line-height:1.7;color:#333;margin-bottom:12px}
+  .guide-t b{color:#c0392b}
+  .guide .step-row{margin-bottom:12px}
+  .g-todo{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;background:#dc2626;color:#fff;padding:3px 9px;border-radius:20px}
+  #myStatus{margin-bottom:22px}
+  .st-box{border-radius:12px;padding:14px 16px;margin-bottom:8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .st-todo{background:#fef2f2;border:2px solid #fca5a5}
+  .st-ok{background:#f0fdf4;border:2px solid #86efac}
+  .st-tag{font-size:13px;font-weight:800;color:#fff;padding:4px 11px;border-radius:20px;flex-shrink:0}
+  .st-todo .st-tag{background:#dc2626}
+  .st-ok .st-tag{background:#16a34a}
+  .st-txt{font-size:13.5px;line-height:1.6;color:#333;flex:1;min-width:180px}
+  .st-txt b{color:#1a2533}
+  .st-go{font-family:inherit;font-size:13px;font-weight:800;padding:8px 14px;border-radius:8px;border:none;background:#dc2626;color:#fff;cursor:pointer}
+  .s-badge{font-size:12px;font-weight:800;background:#fee2e2;color:#dc2626;padding:4px 10px;border-radius:20px}
 
   footer{text-align:center;padding:28px 16px;font-size:0.78rem;color:#aaa;border-top:1px solid #e0e6ec;margin-top:8px}
 </style>
@@ -77,164 +128,408 @@
 <body>
 
 <header>
-  <h1>2026학년도 방과후학교 강사 만족도 조사</h1>
+  <h1>2026학년도 2학기 2분기<br>미술과 방과후학교 강사만족도 조사</h1>
   <p>충남예술고등학교 미술교육부</p>
 </header>
 
-<div style="max-width:820px;margin:20px auto 16px;padding:0 16px">
+<!-- ① 전공 선택 화면 -->
+<div id="home" class="wrap">
+  <div class="target">🎯 <b>응답 대상:</b> 2026학년도 2학기 <b>2분기 방과후학교에 참여한 학생만</b> 응답해 주세요.<br><span>2분기 방과후에 참여하지 않은 학생은 응답하지 않습니다.</span></div>
+
   <div class="notice">
     📋 <strong>설문 목적:</strong> 방과후 강사 운영 및 강사 재계약을 위한 기초자료로 활용됩니다.<br>
     🔒 <strong>비밀 보장:</strong> 응답 내용은 담당교사 외 비공개를 원칙으로 하며, 철저히 비밀이 보장됩니다.
   </div>
+
+  <div id="deadlineBox" class="deadline">
+    ⏰ 설문 마감: 2026. 12. 11.(금) 오후 1시
+    <small id="remain"></small>
+  </div>
+
+  <div id="myStatus"></div>
+
+  <div class="guide">
+    <div class="guide-h">📌 설문조사 방법 안내</div>
+    <div class="guide-t">방과후에 참여한 <b>전공 강사 선생님</b>과 <b>드로잉 강사 선생님</b>(수강한 경우) <b>모두</b>를 설문해야 <b>완료</b>입니다.<br>한 분이라도 빠지면 <b>미완료</b>로 표시됩니다.</div>
+  <div class="step-row">
+    <div class="step"><div class="step-num">1</div><div class="step-text"><strong>내 전공 선택</strong>학년별 내 전공 수업 선택</div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text"><strong>전공 강사 설문</strong>선생님별 제출 후 '다음' 클릭</div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-text"><strong>드로잉 강사 설문</strong>드로잉 수강자만 이어서 응답</div></div>
+  </div>
+  </div>
+
+  <div id="groupSections"></div>
 </div>
 
-<div style="max-width:820px;margin:0 auto 24px;padding:0 16px">
-  <div class="step-row" style="margin:0;padding:0">
-    <div class="step"><div class="step-num">1</div><div class="step-text"><strong>강사 찾기</strong>아래에서 내 강사 확인</div></div>
-    <div class="step"><div class="step-num">2</div><div class="step-text"><strong>배너 클릭</strong>해당 강사 버튼 클릭</div></div>
-    <div class="step"><div class="step-num">3</div><div class="step-text"><strong>설문 작성</strong>구글폼에서 응답 제출</div></div>
+<!-- ② 설문 진행 화면 -->
+<div id="survey" class="wrap">
+  <div class="topbar">
+    <button class="back" onclick="goHome()">← 전공 다시 선택</button>
+    <span class="s-title" id="sTitle"></span>
+    <span class="s-badge" id="sBadge"></span>
+    <span class="s-prog" id="sProg"></span>
+  </div>
+  <div class="bar"><i id="sBar"></i></div>
+  <div class="chips" id="chips"></div>
+
+  <div class="now">
+    <div class="avatar" id="nowAvatar"></div>
+    <div class="now-txt">지금 설문할 선생님<b id="nowName"></b></div>
+    <a class="newtab" id="newTab" target="_blank" rel="noopener">설문지가 안 보이면 새 창으로 열기 ↗</a>
+  </div>
+
+  <iframe class="frame" id="formFrame" title="설문지"></iframe>
+
+  <div class="next-area">
+    <div class="hint" id="hint">구글폼에서 <b>[제출]</b> 버튼을 누른 뒤, 아래 버튼을 눌러 다음 선생님으로 넘어가세요.</div>
+    <button class="next" id="nextBtn" onclick="markDoneAndNext()"></button>
   </div>
 </div>
 
-<!-- 전공 범례 -->
-<div style="max-width:820px;margin:0 auto 20px;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap">
-  <span style="font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;background:#dbeafe;color:#1d4ed8">■ 디자인</span>
-  <span style="font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;background:#d1fae5;color:#047857">■ 서양화</span>
-  <span style="font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;background:#ffedd5;color:#c2410c">■ 조소</span>
-  <span style="font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;background:#f3e8ff;color:#7e22ce">■ 한국화</span>
-  <span style="font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;background:#fce7f3;color:#be185d">■ 드로잉</span>
+<!-- ③ 드로잉 수강 여부 -->
+<div id="ask" class="wrap">
+  <div class="ask-ok" id="askOk"></div>
+  <h2>드로잉 수업을 추가 수강하였나요?</h2>
+  <div class="sub">드로잉 방과후 수업을 들었다면 드로잉 선생님 설문을 이어서 해 주세요.</div>
+  <div class="yn">
+    <button id="btnYes" onclick="drawYes()">예, 수강했어요</button>
+    <button id="btnNo" class="no" onclick="drawNo()">아니요, 수강하지 않았어요</button>
+  </div>
+  <div id="drawPick">
+    <p>수강한 드로잉 선생님을 모두 선택하세요</p>
+    <div class="picks" id="picks"></div>
+    <button class="startDraw" id="startDraw" onclick="startDrawing()" disabled>선생님을 선택하세요</button>
+  </div>
 </div>
 
-<!-- 검색창 -->
-<div style="max-width:820px;margin:0 auto 24px;padding:0 16px">
-  <div style="position:relative">
-    <input id="searchBox" type="text" placeholder="강사명, 학년, 전공 검색 (예: 2학년 디자인)"
-      style="width:100%;padding:12px 16px;font-size:14px;border:1.5px solid #dce6ef;border-radius:10px;outline:none;font-family:inherit;background:#fff"
-      oninput="filterCards(this.value)">
-  </div>
-  <div id="noResult" style="display:none;text-align:center;color:#95a5a6;font-size:13px;padding:16px 0">검색 결과가 없습니다.</div>
+<!-- ④ 완료 화면 -->
+<div id="finish" class="wrap">
+  <div class="big">🎉</div>
+  <h2>설문이 모두 완료되었습니다</h2>
+  <p>소중한 의견 감사합니다!</p>
+  <div class="end">설문 종료 · 창을 닫아도 됩니다</div>
+  <div id="fList"></div><br>
+  <button class="back" onclick="goHome()">처음 화면으로</button>
 </div>
+
+<footer>충남예술고등학교 미술교육부 · 2026학년도 2학기 2분기 방과후학교</footer>
 
 <script>
-const BASE = "https://docs.google.com/forms/d/e/1FAIpQLSe5daqgOtMvspcO6WE8YB8DiEMpeJ8cuaMgRygEEH6JOqc29g/viewform";
+/* ───────── 설정 ───────── */
+const BASE  = "https://docs.google.com/forms/d/e/1FAIpQLSe5daqgOtMvspcO6WE8YB8DiEMpeJ8cuaMgRygEEH6JOqc29g/viewform";
 const ENTRY = "entry.392076014";
-function link(name){ return BASE + "?usp=pp_url&" + ENTRY + "=" + encodeURIComponent(name); }
+const DEADLINE = new Date("2026-12-11T13:00:00+09:00");   // 마감 시각
+const STORE_KEY = "afterschool2026_survey_v2";
 
-function majorClass(sub){
-  if(sub.includes("디자인")) return "major-design";
-  if(sub.includes("서양화")) return "major-western";
-  if(sub.includes("조소"))   return "major-sculpture";
-  if(sub.includes("한국화")) return "major-korean";
-  if(sub.includes("드로잉")) return "major-drawing";
-  return "major-design";
-}
-function initials(name){ return name[0]; }
-</script>
+/* 전공 강사 명단: [이름, 구글폼 선택지 값(폼과 글자·띄어쓰기까지 동일해야 함)] */
+const groups = [
+  { id:"g1-design",    grade:1, label:"1학년 디자인", m:"design",    list:[["윤지윤","1학년 디자인 - 윤지윤"],["방난영","1학년 디자인 - 방난영"],["최이진","1학년 디자인 - 최이진"]] },
+  { id:"g1-western",   grade:1, label:"1학년 서양화", m:"western",   list:[["신재욱","1학년 서양화 -신재욱"],["김두나","1학년 서양화-김두나"]] },
+  { id:"g1-korean",    grade:1, label:"1학년 한국화", m:"korean",    list:[["이대호","1학년 한국화- 이대호"]] },
+  { id:"g1-sculpture", grade:1, label:"1학년 조소",   m:"sculpture", list:[["민수진","1학년 조소- 민수진"],["남연지","1학년 조소- 남연지"]] },
 
-<!-- 1학년 -->
-<div class="section" id="sec-g1">
-  <div class="section-title">1학년</div>
-  <div class="grid" id="g1"></div>
-</div>
-<!-- 2학년 -->
-<div class="section" id="sec-g2">
-  <div class="section-title">2학년</div>
-  <div class="grid" id="g2"></div>
-</div>
-<!-- 3학년 -->
-<div class="section" id="sec-g3">
-  <div class="section-title">3학년</div>
-  <div class="grid" id="g3"></div>
-</div>
-<!-- 1학년 드로잉 -->
-<div class="section" id="sec-gd1">
-  <div class="section-title">1학년 드로잉</div>
-  <div class="grid" id="gd1"></div>
-</div>
-<!-- 2학년 드로잉 -->
-<div class="section" id="sec-gd2">
-  <div class="section-title">2학년 드로잉</div>
-  <div class="grid" id="gd2"></div>
-</div>
+  { id:"g2-design",    grade:2, label:"2학년 디자인", m:"design",    list:[["김지혜","2학년 디자인 - 김지혜"],["최문석","2학년 디자인 -최문석"]] },
+  { id:"g2-western",   grade:2, label:"2학년 서양화", m:"western",   list:[["이정용","2학년 서양화- 이정용"],["권혜연","2학년 서양화-권혜연"]] },
+  { id:"g2-korean",    grade:2, label:"2학년 한국화", m:"korean",    list:[["권영찬","2학년 한국화- 권영찬"],["김준기","2학년 한국화- 김준기"]] },
+  { id:"g2-sculpture", grade:2, label:"2학년 조소",   m:"sculpture", list:[["조경연","2학년 조소- 조경연"],["김현민","2학년 조소- 김현민"]] },
 
-<footer>충남예술고등학교 미술교육부 · 2026학년도 방과후학교</footer>
+  { id:"g3-western",   grade:3, label:"3학년 서양화", m:"western",   list:[["임정은","3학년 서양화- 임정은"],["이현아","3학년 서양화- 이현아"]] },
+  { id:"g3-korean",    grade:3, label:"3학년 한국화", m:"korean",    list:[["이정열","3학년 한국화- 이정열"],["남여정","3학년 한국화-남여정"]] },
+  { id:"g3-sculpture", grade:3, label:"3학년 조소",   m:"sculpture", list:[["조윤진","3학년 조소- 조윤진"],["배영규","3학년 조소-배영규"]] },
+];
 
-<script>
-const instructors = {
-  g1: [
-    { name:"윤지윤", sub:"1학년 디자인", val:"1학년 디자인 - 윤지윤" },
-    { name:"방난영", sub:"1학년 디자인", val:"1학년 디자인 - 방난영" },
-    { name:"최이진", sub:"1학년 디자인", val:"1학년 디자인 - 최이진" },
-    { name:"신재욱", sub:"1학년 서양화", val:"1학년 서양화 -신재욱" },
-    { name:"김두나", sub:"1학년 서양화", val:"1학년 서양화-김두나" },
-    { name:"민수진", sub:"1학년 조소",   val:"1학년 조소- 민수진" },
-    { name:"남연지", sub:"1학년 조소",   val:"1학년 조소- 남연지" },
-    { name:"이대호", sub:"1학년 한국화", val:"1학년 한국화- 이대호" },
-  ],
-  g2: [
-    { name:"김지혜", sub:"2학년 디자인", val:"2학년 디자인 - 김지혜" },
-    { name:"최문석", sub:"2학년 디자인", val:"2학년 디자인 -최문석" },
-    { name:"이정용", sub:"2학년 서양화", val:"2학년 서양화- 이정용" },
-    { name:"권혜연", sub:"2학년 서양화", val:"2학년 서양화-권혜연" },
-    { name:"조경연", sub:"2학년 조소",   val:"2학년 조소- 조경연" },
-    { name:"김현민", sub:"2학년 조소",   val:"2학년 조소- 김현민" },
-    { name:"권영찬", sub:"2학년 한국화", val:"2학년 한국화- 권영찬" },
-    { name:"김준기", sub:"2학년 한국화", val:"2학년 한국화- 김준기" },
-  ],
-  g3: [
-    { name:"임정은", sub:"3학년 서양화", val:"3학년 서양화- 임정은" },
-    { name:"이현아", sub:"3학년 서양화", val:"3학년 서양화- 이현아" },
-    { name:"조윤진", sub:"3학년 조소",   val:"3학년 조소- 조윤진" },
-    { name:"배영규", sub:"3학년 조소",   val:"3학년 조소-배영규" },
-    { name:"이정열", sub:"3학년 한국화", val:"3학년 한국화- 이정열" },
-    { name:"남여정", sub:"3학년 한국화", val:"3학년 한국화-남여정" },
-  ],
-  gd1: [
-    { name:"이정연", sub:"1학년 드로잉", val:"1학년 드로잉 - 이정연" },
-    { name:"이도경", sub:"1학년 드로잉", val:"1학년 드로잉- 이도경" },
-    { name:"임이혜", sub:"1학년 드로잉", val:"1학년 드로잉- 임이혜" },
-    { name:"조은시", sub:"1학년 드로잉", val:"1학년 드로잉- 조은시" },
-  ],
-  gd2: [
-    { name:"조은시", sub:"2학년 드로잉", val:"2학년 드로잉- 조은시" },
-    { name:"이정연", sub:"2학년 드로잉", val:"2학년 드로잉- 이정연" },
-  ]
+/* 학년별 드로잉 강사 (없는 학년은 드로잉 질문 없이 바로 완료) */
+const drawing = {
+  1: { label:"1학년 드로잉", list:[["조은시","1학년 드로잉- 조은시"],["이도경","1학년 드로잉- 이도경"],["이정연","1학년 드로잉 - 이정연"],["임이혜","1학년 드로잉- 임이혜"]] },
+  2: { label:"2학년 드로잉", list:[["조은시","2학년 드로잉- 조은시"],["이정연","2학년 드로잉- 이정연"]] },
 };
 
-Object.entries(instructors).forEach(([gid, list]) => {
-  const grid = document.getElementById(gid);
-  list.forEach(p => {
-    const mc = majorClass(p.sub);
-    const a = document.createElement('a');
-    a.className = 'card ' + mc;
-    a.href = link(p.val);
-    a.target = '_blank';
-    a.dataset.search = (p.name + ' ' + p.sub).replace(/\s+/g, '');
-    a.innerHTML = `
-      <div class="avatar">${initials(p.name)}</div>
-      <div class="card-name">${p.name} 강사</div>
-      <div class="card-sub">${p.sub}</div>
-      <div class="card-btn">설문 참여 →</div>
-    `;
-    grid.appendChild(a);
+/* ───────── 진행상황 저장(이 기기·브라우저에만) ───────── */
+let progress = {};
+try { progress = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch(e){ progress = {}; }
+function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch(e){} }
+function P(gid){ return progress[gid] || (progress[gid] = { major:[], draw:null, drawSel:[], drawDone:[] }); }
+
+function formUrl(val, embed){
+  return BASE + "?" + (embed ? "embedded=true&" : "") + "usp=pp_url&" + ENTRY + "=" + encodeURIComponent(val);
+}
+const isClosed = () => new Date() >= DEADLINE;
+
+/* 그룹 상태: 'none' | 'major' | 'ask' | 'draw' | 'done' */
+function stage(g){
+  const p = P(g.id);
+  if (p.major.length < g.list.length) return p.major.length ? "major" : "none";
+  if (!drawing[g.grade]) return "done";
+  if (p.draw === null) return "ask";
+  if (p.draw === "no") return "done";
+  return p.drawDone.length < p.drawSel.length ? "draw" : "done";
+}
+
+/* 남은 선생님 / 남은 단계 설명 */
+function remaining(g){
+  const p = P(g.id), D = drawing[g.grade], out = [];
+  const mRest = g.list.filter((_, i) => !p.major.includes(i)).map(x => x[0]);
+  if (mRest.length) out.push("전공: " + mRest.join(", ") + " 선생님");
+  if (D) {
+    if (p.draw === null) out.push("드로잉 수강 여부 응답");
+    else if (p.draw === "yes") {
+      const dRest = p.drawSel.filter(i => !p.drawDone.includes(i)).map(i => D.list[i][0]);
+      if (dRest.length) out.push("드로잉: " + dRest.join(", ") + " 선생님");
+    }
+  }
+  return out;
+}
+function countLeft(g){
+  const p = P(g.id), D = drawing[g.grade];
+  let n = g.list.length - p.major.length;
+  if (D && p.draw === "yes") n += p.drawSel.length - p.drawDone.length;
+  return n;
+}
+
+/* 내 설문 상태(완료/미완료) */
+function renderStatus(){
+  const box = document.getElementById("myStatus");
+  const started = groups.filter(g => stage(g) !== "none");
+  box.innerHTML = started.map(g => {
+    const st = stage(g);
+    if (st === "done") return `<div class="st-box st-ok"><span class="st-tag">완료</span>
+      <div class="st-txt"><b>${g.label}</b> — 설문을 모두 마쳤습니다. 감사합니다!</div></div>`;
+    return `<div class="st-box st-todo"><span class="st-tag">미완료</span>
+      <div class="st-txt"><b>${g.label}</b> — 남은 항목: ${remaining(g).join(" / ")}</div>
+      <button class="st-go" onclick="openGroup('${g.id}')" ${isClosed() ? "disabled" : ""}>이어서 하기 →</button></div>`;
+  }).join("");
+}
+
+/* ───────── ① 학년·전공 선택 화면 ───────── */
+function renderHome(){
+  renderStatus();
+  const box = document.getElementById("groupSections");
+  box.innerHTML = "";
+  const closed = isClosed();
+  [1,2,3].forEach(gr => {
+    const s = document.createElement("div");
+    s.className = "section";
+    s.innerHTML = `<div class="section-title">${gr}학년 전공</div><div class="grid"></div>`;
+    const grid = s.querySelector(".grid");
+    groups.filter(g => g.grade === gr).forEach(g => {
+      const st = stage(g), p = P(g.id), n = g.list.length;
+      const b = document.createElement("button");
+      b.className = "gcard m-" + g.m;
+      b.disabled = closed;
+      b.onclick = () => openGroup(g.id);
+      const status = st === "done" ? "설문 완료"
+                   : st === "ask" || st === "draw" ? "전공 완료 · 드로잉 남음"
+                   : st === "major" ? `${p.major.length} / ${n} 완료` : `선생님 ${n}명`;
+      b.innerHTML = `
+        ${st === "done" ? '<span class="g-done">완료 ✓</span>' : st !== "none" ? '<span class="g-todo">미완료</span>' : ''}
+        <div class="g-label">${g.label}</div>
+        <div class="g-names">${g.list.map(x => x[0]).join(" · ")} 선생님</div>
+        <div class="g-foot">
+          <span class="g-count">${status}</span>
+          <span class="g-btn">${closed ? "마감" : st === "done" ? "결과 보기" : st === "none" ? "설문 시작 →" : "이어서 →"}</span>
+        </div>`;
+      grid.appendChild(b);
+    });
+    box.appendChild(s);
   });
+}
+
+/* ───────── ② 설문 진행 (전공 / 드로잉 공통) ───────── */
+let G = null;        // 선택한 전공 그룹
+let run = null;      // { kind, label, m, items:[{name,val,i}] }
+let idx = 0, loads = 0;
+
+function openGroup(gid){
+  if (isClosed()) return;
+  G = groups.find(g => g.id === gid);
+  if (!G) return;
+  try { history.replaceState(null, "", "#" + gid); } catch(e){}
+  const st = stage(G);
+  if (st === "none" || st === "major") startMajor();
+  else if (st === "ask") showAsk();
+  else if (st === "draw") startDrawRun();
+  else showFinish();
+}
+
+function startMajor(){
+  run = { kind:"major", label:G.label + " 전공", m:G.m,
+          items:G.list.map((x,i) => ({ name:x[0], val:x[1], i })) };
+  beginRun();
+}
+function startDrawRun(){
+  const D = drawing[G.grade], p = P(G.id);
+  run = { kind:"draw", label:D.label, m:"drawing",
+          items:p.drawSel.map(i => ({ name:D.list[i][0], val:D.list[i][1], i })) };
+  beginRun();
+}
+function doneList(){ const p = P(G.id); return run.kind === "major" ? p.major : p.drawDone; }
+
+function beginRun(){
+  const dl = doneList();
+  idx = run.items.findIndex(it => !dl.includes(it.i));
+  if (idx === -1) { afterRun(); return; }
+  show("survey");
+  document.getElementById("survey").className = "wrap m-" + run.m;
+  loadCurrent();
+}
+
+function loadCurrent(){
+  const it = run.items[idx], n = run.items.length, dl = doneList();
+  const doneCnt = run.items.filter(x => dl.includes(x.i)).length;
+  document.getElementById("sTitle").textContent = run.label;
+  const left = countLeft(G);
+  document.getElementById("sBadge").textContent = "미완료 · 남은 선생님 " + left + "명" + (drawing[G.grade] && P(G.id).draw === null ? " + 드로잉 여부" : "");
+  document.getElementById("sProg").textContent = `${idx + 1} / ${n} 번째 선생님`;
+  document.getElementById("sBar").style.width = (doneCnt / n * 100) + "%";
+  document.getElementById("nowAvatar").textContent = it.name[0];
+  document.getElementById("nowName").textContent = it.name + " 강사";
+  document.getElementById("newTab").href = formUrl(it.val, false);
+
+  const chips = document.getElementById("chips");
+  chips.innerHTML = "";
+  run.items.forEach((x, k) => {
+    const d = dl.includes(x.i);
+    const c = document.createElement("button");
+    c.className = "chip" + (k === idx ? " cur" : d ? " done" : "");
+    c.textContent = (d ? "✓ " : (k + 1) + ". ") + x.name;
+    c.onclick = () => { idx = k; loadCurrent(); };
+    chips.appendChild(c);
+  });
+
+  const nx = findNext();
+  const btn = document.getElementById("nextBtn");
+  if (nx !== -1) btn.textContent = `제출 완료 → 다음: ${run.items[nx].name} 선생님`;
+  else if (run.kind === "major" && drawing[G.grade]) btn.textContent = "제출 완료 → 전공 설문 마치기";
+  else btn.textContent = "제출 완료 → 설문 마치기";
+  btn.classList.remove("pulse");
+  const hint = document.getElementById("hint");
+  hint.className = "hint";
+  hint.innerHTML = "구글폼에서 <b>[제출]</b> 버튼을 누른 뒤, 아래 버튼을 눌러 다음으로 넘어가세요.";
+
+  loads = 0;
+  document.getElementById("formFrame").src = formUrl(it.val, true);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function findNext(){
+  const dl = doneList();
+  for (let k = 1; k < run.items.length; k++){
+    const j = (idx + k) % run.items.length;
+    if (!dl.includes(run.items[j].i)) return j;
+  }
+  return -1;
+}
+
+/* 폼 화면이 바뀌면(제출·다음 페이지) 버튼 강조 */
+document.getElementById("formFrame").addEventListener("load", () => {
+  loads++;
+  if (loads >= 2) {
+    const hint = document.getElementById("hint");
+    hint.className = "hint ok";
+    hint.innerHTML = "✅ '응답이 기록되었습니다'가 보이면 제출 완료! 아래 버튼을 눌러 주세요.";
+    document.getElementById("nextBtn").classList.add("pulse");
+  }
 });
 
-function filterCards(q){
-  const terms = q.trim().replace(/\s+/g, '');
-  const cards = document.querySelectorAll('.card');
-  let anyVisible = false;
-  cards.forEach(c => {
-    const match = terms === '' || c.dataset.search.includes(terms);
-    c.style.display = match ? '' : 'none';
-    if(match) anyVisible = true;
-  });
-  ['sec-g1','sec-g2','sec-g3','sec-gd1','sec-gd2'].forEach(sid => {
-    const sec = document.getElementById(sid);
-    const visibleInSec = sec.querySelectorAll('.card:not([style*="display: none"])').length;
-    sec.style.display = (terms === '' || visibleInSec > 0) ? '' : 'none';
-  });
-  document.getElementById('noResult').style.display = (terms !== '' && !anyVisible) ? 'block' : 'none';
+function markDoneAndNext(){
+  const dl = doneList(), it = run.items[idx];
+  if (!dl.includes(it.i)) dl.push(it.i);
+  save();
+  const nx = findNext();
+  if (nx === -1) { afterRun(); return; }
+  idx = nx;
+  loadCurrent();
+}
+
+function afterRun(){
+  document.getElementById("formFrame").src = "about:blank";
+  if (run.kind === "major" && drawing[G.grade] && P(G.id).draw === null) showAsk();
+  else showFinish();
+}
+
+/* ───────── ③ 드로잉 수강 여부 ───────── */
+function showAsk(){
+  const D = drawing[G.grade];
+  document.getElementById("askOk").textContent = "✅ " + G.label + " 전공 설문 완료!";
+  document.getElementById("btnYes").classList.remove("on");
+  document.getElementById("btnNo").classList.remove("on");
+  document.getElementById("drawPick").style.display = "none";
+  const picks = document.getElementById("picks");
+  picks.innerHTML = D.list.map((x, i) =>
+    `<label class="pick"><input type="checkbox" value="${i}" onchange="checkPick()"> ${x[0]} 선생님</label>`).join("");
+  checkPick();
+  show("ask");
+  window.scrollTo({ top: 0 });
+}
+function drawYes(){
+  document.getElementById("btnYes").classList.add("on");
+  document.getElementById("btnNo").classList.remove("on");
+  document.getElementById("drawPick").style.display = "block";
+}
+function drawNo(){
+  const p = P(G.id);
+  p.draw = "no"; p.drawSel = []; p.drawDone = [];
+  save();
+  showFinish();
+}
+function checkPick(){
+  const n = document.querySelectorAll("#picks input:checked").length;
+  const b = document.getElementById("startDraw");
+  b.disabled = n === 0;
+  b.textContent = n ? `선택한 선생님 ${n}명 설문 시작 →` : "선생님을 선택하세요";
+}
+function startDrawing(){
+  const sel = [...document.querySelectorAll("#picks input:checked")].map(x => +x.value);
+  if (!sel.length) return;
+  const p = P(G.id);
+  p.draw = "yes"; p.drawSel = sel; p.drawDone = [];
+  save();
+  startDrawRun();
+}
+
+/* ───────── ④ 완료 ───────── */
+function showFinish(){
+  document.getElementById("formFrame").src = "about:blank";
+  const p = P(G.id), D = drawing[G.grade];
+  let html = `<h3>${G.label} 전공</h3>` + G.list.map(x => `<li>✓ ${x[0]} 선생님</li>`).join("");
+  if (D && p.draw === "yes") html += `<h3>${D.label}</h3>` + p.drawSel.map(i => `<li>✓ ${D.list[i][0]} 선생님</li>`).join("");
+  else if (D) html += `<h3>드로잉</h3><li style="color:#888">수강하지 않음</li>`;
+  document.getElementById("fList").innerHTML = `<ul>${html}</ul>`;
+  show("finish");
+  window.scrollTo({ top: 0 });
+}
+
+function show(id){
+  ["home","survey","ask","finish"].forEach(k => document.getElementById(k).style.display = (k === id ? "block" : "none"));
+}
+function goHome(){
+  document.getElementById("formFrame").src = "about:blank";
+  try { history.replaceState(null, "", location.pathname + location.search); } catch(e){}
+  renderHome(); show("home");
+}
+
+/* ───────── 마감 표시 ───────── */
+function updateDeadline(){
+  const box = document.getElementById("deadlineBox"), rem = document.getElementById("remain");
+  const ms = DEADLINE - new Date();
+  if (ms <= 0) {
+    box.className = "deadline closed";
+    box.innerHTML = "⛔ 설문이 마감되었습니다. (2026. 12. 11.(금) 오후 1시 마감)";
+    goHome();
+    return false;
+  }
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+  rem.textContent = "남은 시간 " + (d > 0 ? d + "일 " : "") + h + "시간 " + m + "분";
+  return true;
+}
+const timer = setInterval(() => { if (!updateDeadline()) clearInterval(timer); }, 30000);
+
+/* ───────── 시작 ───────── */
+renderHome();
+show("home");
+if (updateDeadline()) {
+  const hashId = location.hash.slice(1);
+  if (hashId && groups.some(g => g.id === hashId)) openGroup(hashId);
 }
 </script>
 </body>

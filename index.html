@@ -94,6 +94,14 @@
   .yn button.on{background:#be185d;color:#fff;border-color:#be185d}
   .yn button.no{border-color:#dce6ef;color:#555}
   .yn button.no.on{background:#555;color:#fff;border-color:#555}
+  #gradePick{display:none;background:#fff;border:1.5px solid #fbcfe8;border-radius:14px;padding:18px 16px;max-width:520px;margin:0 auto}
+  #gradePick p{font-size:14px;font-weight:700;color:#be185d;margin-bottom:12px}
+  #gradeBtns{display:flex;flex-direction:column;gap:10px}
+  .gbtn{font-family:inherit;display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;padding:14px 16px;border-radius:12px;border:2px solid #fbcfe8;background:#fdf2f8;cursor:pointer}
+  .gbtn b{font-size:17px;color:#be185d}
+  .gbtn span{font-size:13px;color:#555}
+  .gbtn:hover{background:#be185d;border-color:#be185d}
+  .gbtn:hover b,.gbtn:hover span{color:#fff}
   #drawPick{display:none;background:#fff;border:1.5px solid #fbcfe8;border-radius:14px;padding:18px 16px;max-width:520px;margin:0 auto}
   #drawPick p{font-size:14px;font-weight:700;color:#be185d;margin-bottom:12px}
   .picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
@@ -188,12 +196,17 @@
 
 <!-- ③ 드로잉 수강 여부 -->
 <div id="ask" class="wrap">
+  <div style="text-align:left;margin-bottom:18px"><button class="back" onclick="goHome()">← 처음 화면으로</button></div>
   <div class="ask-ok" id="askOk"></div>
-  <h2>드로잉 수업을 추가 수강하였나요?</h2>
-  <div class="sub">드로잉 방과후 수업을 들었다면 드로잉 선생님 설문을 이어서 해 주세요.</div>
-  <div class="yn">
+  <h2 id="askH">드로잉 수업을 추가 수강하였나요?</h2>
+  <div class="sub" id="askSub">드로잉 방과후 수업을 들었다면 드로잉 선생님 설문을 이어서 해 주세요.</div>
+  <div class="yn" id="ynBox">
     <button id="btnYes" onclick="drawYes()">예, 수강했어요</button>
     <button id="btnNo" class="no" onclick="drawNo()">아니요, 수강하지 않았어요</button>
+  </div>
+  <div id="gradePick">
+    <p>수강한 드로잉 수업의 학년을 선택하세요</p>
+    <div id="gradeBtns"></div>
   </div>
   <div id="drawPick">
     <p>수강한 드로잉 선생님을 모두 선택하세요</p>
@@ -236,6 +249,10 @@ const groups = [
   { id:"g3-western",   grade:3, label:"3학년 서양화", m:"western",   list:[["임정은","3학년 서양화- 임정은"],["이현아","3학년 서양화- 이현아"]] },
   { id:"g3-korean",    grade:3, label:"3학년 한국화", m:"korean",    list:[["이정열","3학년 한국화- 이정열"],["남여정","3학년 한국화-남여정"]] },
   { id:"g3-sculpture", grade:3, label:"3학년 조소",   m:"sculpture", list:[["조윤진","3학년 조소- 조윤진"],["배영규","3학년 조소-배영규"]] },
+
+  /* 전공 방과후 없이 드로잉만 수강한 학생 */
+  { id:"d1-only", grade:1, label:"1학년 드로잉만 수강", m:"drawing", list:[], drawOnly:true },
+  { id:"d2-only", grade:2, label:"2학년 드로잉만 수강", m:"drawing", list:[], drawOnly:true },
 ];
 
 /* 학년별 드로잉 강사 (없는 학년은 드로잉 질문 없이 바로 완료) */
@@ -250,6 +267,9 @@ try { progress = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } ca
 function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch(e){} }
 function P(gid){ return progress[gid] || (progress[gid] = { major:[], draw:null, drawSel:[], drawDone:[] }); }
 
+/* 이 학생이 고른 드로잉 학년의 강사 명단 (드로잉만 수강은 해당 학년 고정) */
+function DG(g){ const p = P(g.id); return drawing[g.drawOnly ? g.grade : (p.drawGrade || g.grade)] || drawing[1]; }
+
 function formUrl(val, embed){
   return BASE + "?" + (embed ? "embedded=true&" : "") + "usp=pp_url&" + ENTRY + "=" + encodeURIComponent(val);
 }
@@ -258,8 +278,8 @@ const isClosed = () => new Date() >= DEADLINE;
 /* 그룹 상태: 'none' | 'major' | 'ask' | 'draw' | 'done' */
 function stage(g){
   const p = P(g.id);
+  if (g.drawOnly && p.draw === null) return "none";
   if (p.major.length < g.list.length) return p.major.length ? "major" : "none";
-  if (!drawing[g.grade]) return "done";
   if (p.draw === null) return "ask";
   if (p.draw === "no") return "done";
   return p.drawDone.length < p.drawSel.length ? "draw" : "done";
@@ -267,11 +287,11 @@ function stage(g){
 
 /* 남은 선생님 / 남은 단계 설명 */
 function remaining(g){
-  const p = P(g.id), D = drawing[g.grade], out = [];
+  const p = P(g.id), D = DG(g), out = [];
   const mRest = g.list.filter((_, i) => !p.major.includes(i)).map(x => x[0]);
   if (mRest.length) out.push("전공: " + mRest.join(", ") + " 선생님");
   if (D) {
-    if (p.draw === null) out.push("드로잉 수강 여부 응답");
+    if (p.draw === null) out.push(g.drawOnly ? "드로잉 선생님 선택" : "드로잉 수강 여부 응답");
     else if (p.draw === "yes") {
       const dRest = p.drawSel.filter(i => !p.drawDone.includes(i)).map(i => D.list[i][0]);
       if (dRest.length) out.push("드로잉: " + dRest.join(", ") + " 선생님");
@@ -280,7 +300,7 @@ function remaining(g){
   return out;
 }
 function countLeft(g){
-  const p = P(g.id), D = drawing[g.grade];
+  const p = P(g.id), D = DG(g);
   let n = g.list.length - p.major.length;
   if (D && p.draw === "yes") n += p.drawSel.length - p.drawDone.length;
   return n;
@@ -311,27 +331,39 @@ function renderHome(){
     s.className = "section";
     s.innerHTML = `<div class="section-title">${gr}학년 전공</div><div class="grid"></div>`;
     const grid = s.querySelector(".grid");
-    groups.filter(g => g.grade === gr).forEach(g => {
-      const st = stage(g), p = P(g.id), n = g.list.length;
+    groups.filter(g => g.grade === gr && !g.drawOnly).forEach(g => addCard(grid, g, closed));
+    box.appendChild(s);
+  });
+  const ds = document.createElement("div");
+  ds.className = "section";
+  ds.innerHTML = `<div class="section-title">드로잉만 수강한 학생 (전공 방과후 미참여)</div><div class="grid"></div>`;
+  groups.filter(g => g.drawOnly).forEach(g => addCard(ds.querySelector(".grid"), g, closed));
+  box.appendChild(ds);
+}
+
+function addCard(grid, g, closed){
+  {
+      const st = stage(g), p = P(g.id);
+      const names = g.drawOnly ? drawing[g.grade].list : g.list;
+      const n = g.drawOnly ? (p.draw === "yes" ? p.drawSel.length : names.length) : g.list.length;
       const b = document.createElement("button");
       b.className = "gcard m-" + g.m;
       b.disabled = closed;
       b.onclick = () => openGroup(g.id);
       const status = st === "done" ? "설문 완료"
+                   : g.drawOnly && st === "draw" ? `${p.drawDone.length} / ${n} 완료`
                    : st === "ask" || st === "draw" ? "전공 완료 · 드로잉 남음"
                    : st === "major" ? `${p.major.length} / ${n} 완료` : `선생님 ${n}명`;
       b.innerHTML = `
         ${st === "done" ? '<span class="g-done">완료 ✓</span>' : st !== "none" ? '<span class="g-todo">미완료</span>' : ''}
         <div class="g-label">${g.label}</div>
-        <div class="g-names">${g.list.map(x => x[0]).join(" · ")} 선생님</div>
+        <div class="g-names">${names.map(x => x[0]).join(" · ")} 선생님</div>
         <div class="g-foot">
           <span class="g-count">${status}</span>
           <span class="g-btn">${closed ? "마감" : st === "done" ? "결과 보기" : st === "none" ? "설문 시작 →" : "이어서 →"}</span>
         </div>`;
       grid.appendChild(b);
-    });
-    box.appendChild(s);
-  });
+  }
 }
 
 /* ───────── ② 설문 진행 (전공 / 드로잉 공통) ───────── */
@@ -345,19 +377,21 @@ function openGroup(gid){
   if (!G) return;
   try { history.replaceState(null, "", "#" + gid); } catch(e){}
   const st = stage(G);
-  if (st === "none" || st === "major") startMajor();
+  if (g_none_drawOnly(st)) showAsk();
+  else if (st === "none" || st === "major") startMajor();
   else if (st === "ask") showAsk();
   else if (st === "draw") startDrawRun();
   else showFinish();
 }
 
+function g_none_drawOnly(st){ return G.drawOnly && (st === "none" || st === "ask"); }
 function startMajor(){
   run = { kind:"major", label:G.label + " 전공", m:G.m,
           items:G.list.map((x,i) => ({ name:x[0], val:x[1], i })) };
   beginRun();
 }
 function startDrawRun(){
-  const D = drawing[G.grade], p = P(G.id);
+  const D = DG(G), p = P(G.id);
   run = { kind:"draw", label:D.label, m:"drawing",
           items:p.drawSel.map(i => ({ name:D.list[i][0], val:D.list[i][1], i })) };
   beginRun();
@@ -378,7 +412,7 @@ function loadCurrent(){
   const doneCnt = run.items.filter(x => dl.includes(x.i)).length;
   document.getElementById("sTitle").textContent = run.label;
   const left = countLeft(G);
-  document.getElementById("sBadge").textContent = "미완료 · 남은 선생님 " + left + "명" + (drawing[G.grade] && P(G.id).draw === null ? " + 드로잉 여부" : "");
+  document.getElementById("sBadge").textContent = "미완료 · 남은 선생님 " + left + "명" + (P(G.id).draw === null ? " + 드로잉 여부" : "");
   document.getElementById("sProg").textContent = `${idx + 1} / ${n} 번째 선생님`;
   document.getElementById("sBar").style.width = (doneCnt / n * 100) + "%";
   document.getElementById("nowAvatar").textContent = it.name[0];
@@ -399,7 +433,7 @@ function loadCurrent(){
   const nx = findNext();
   const btn = document.getElementById("nextBtn");
   if (nx !== -1) btn.textContent = `제출 완료 → 다음: ${run.items[nx].name} 선생님`;
-  else if (run.kind === "major" && drawing[G.grade]) btn.textContent = "제출 완료 → 전공 설문 마치기";
+  else if (run.kind === "major") btn.textContent = "제출 완료 → 전공 설문 마치기";
   else btn.textContent = "제출 완료 → 설문 마치기";
   btn.classList.remove("pulse");
   const hint = document.getElementById("hint");
@@ -443,17 +477,28 @@ function markDoneAndNext(){
 
 function afterRun(){
   document.getElementById("formFrame").src = "about:blank";
-  if (run.kind === "major" && drawing[G.grade] && P(G.id).draw === null) showAsk();
+  if (run.kind === "major" && P(G.id).draw === null) showAsk();
   else showFinish();
 }
 
 /* ───────── ③ 드로잉 수강 여부 ───────── */
 function showAsk(){
-  const D = drawing[G.grade];
-  document.getElementById("askOk").textContent = "✅ " + G.label + " 전공 설문 완료!";
+  const D = DG(G);
+  const only = !!G.drawOnly;
+  const ok = document.getElementById("askOk");
+  ok.style.display = only ? "none" : "inline-block";
+  ok.textContent = "✅ " + G.label + " 전공 설문 완료!";
+  document.getElementById("askH").textContent = only ? D.label + " 강사 설문" : "드로잉 수업을 추가 수강하였나요?";
+  document.getElementById("askSub").innerHTML = only ? "전공 방과후 없이 드로잉만 수강한 학생용입니다. 수강한 드로잉 선생님을 선택하세요."
+    : "'예'를 누르면 수강한 드로잉 학년을 고르고, 그 학년 드로잉 선생님 설문이 순서대로 이어집니다.";
+  document.getElementById("btnYes").textContent = "예, 수강했어요";
+  document.getElementById("gradePick").style.display = "none";
+  document.getElementById("gradeBtns").innerHTML = [1,2].map(gr =>
+    `<button class="gbtn" onclick="pickDrawGrade(${gr})"><b>${drawing[gr].label}</b><span>${drawing[gr].list.map(x => x[0]).join(" → ")} (${drawing[gr].list.length}명)</span></button>`).join("");
+  document.getElementById("ynBox").style.display = only ? "none" : "flex";
   document.getElementById("btnYes").classList.remove("on");
   document.getElementById("btnNo").classList.remove("on");
-  document.getElementById("drawPick").style.display = "none";
+  document.getElementById("drawPick").style.display = only ? "block" : "none";
   const picks = document.getElementById("picks");
   picks.innerHTML = D.list.map((x, i) =>
     `<label class="pick"><input type="checkbox" value="${i}" onchange="checkPick()"> ${x[0]} 선생님</label>`).join("");
@@ -461,10 +506,19 @@ function showAsk(){
   show("ask");
   window.scrollTo({ top: 0 });
 }
+/* 전공 수강생: '예' → 해당 학년 드로잉 강사 전원 자동 선택, 순서대로 진행 */
 function drawYes(){
   document.getElementById("btnYes").classList.add("on");
   document.getElementById("btnNo").classList.remove("on");
-  document.getElementById("drawPick").style.display = "block";
+  document.getElementById("gradePick").style.display = "block";
+  document.getElementById("gradePick").scrollIntoView({ behavior:"smooth", block:"center" });
+}
+/* 드로잉 학년 선택 → 그 학년 드로잉 강사 전원 자동 선택, 순서대로 진행 */
+function pickDrawGrade(gr){
+  const p = P(G.id);
+  p.draw = "yes"; p.drawGrade = gr; p.drawSel = drawing[gr].list.map((_, i) => i); p.drawDone = [];
+  save();
+  startDrawRun();
 }
 function drawNo(){
   const p = P(G.id);
@@ -490,8 +544,8 @@ function startDrawing(){
 /* ───────── ④ 완료 ───────── */
 function showFinish(){
   document.getElementById("formFrame").src = "about:blank";
-  const p = P(G.id), D = drawing[G.grade];
-  let html = `<h3>${G.label} 전공</h3>` + G.list.map(x => `<li>✓ ${x[0]} 선생님</li>`).join("");
+  const p = P(G.id), D = DG(G);
+  let html = G.list.length ? `<h3>${G.label} 전공</h3>` + G.list.map(x => `<li>✓ ${x[0]} 선생님</li>`).join("") : "";
   if (D && p.draw === "yes") html += `<h3>${D.label}</h3>` + p.drawSel.map(i => `<li>✓ ${D.list[i][0]} 선생님</li>`).join("");
   else if (D) html += `<h3>드로잉</h3><li style="color:#888">수강하지 않음</li>`;
   document.getElementById("fList").innerHTML = `<ul>${html}</ul>`;

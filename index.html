@@ -68,6 +68,8 @@
   .now-txt{font-size:13px;color:#666}
   .now-txt b{display:block;font-size:17px;color:#1a2533;margin-top:2px}
   .newtab{margin-left:auto;font-size:12px;color:#1a5276;text-decoration:underline}
+  .warn{background:#fff7ed;border:2px solid #fb923c;border-radius:10px;padding:11px 14px;margin-bottom:10px;font-size:14.5px;font-weight:800;color:#c2410c;line-height:1.5}
+  .warn span{font-size:12.5px;font-weight:500;color:#9a3412}
   .frame{width:100%;height:calc(100vh - 220px);min-height:560px;border:1.5px solid #dce6ef;border-radius:12px;background:#fff}
   .next-area{margin-top:14px;text-align:center}
   .hint{font-size:13px;color:#777;margin-bottom:10px;line-height:1.6}
@@ -185,6 +187,8 @@
     <div class="now-txt">지금 설문할 선생님<b id="nowName"></b></div>
     <a class="newtab" id="newTab" target="_blank" rel="noopener">설문지가 안 보이면 새 창으로 열기 ↗</a>
   </div>
+
+  <div class="warn">⚠️ 평가할 선생님이 자동으로 선택되었습니다.<br><span>선택은 바꾸지 말고 아래 문항부터 응답하세요. 선생님이 잘못 선택되어 있으면 '전공 다시 선택'을 눌러 다시 시작하세요.</span></div>
 
   <iframe class="frame" id="formFrame" title="설문지"></iframe>
 

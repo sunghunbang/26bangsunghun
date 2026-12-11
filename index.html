@@ -16,9 +16,6 @@
   .target span{font-size:0.8rem;color:#777}
   .notice{background:#ebf5fb;border-left:4px solid #2e86c1;margin:20px 0 16px;padding:14px 18px;border-radius:0 8px 8px 0;font-size:0.84rem;line-height:1.75;color:#1a5276}
   .notice strong{font-weight:700}
-  .deadline{display:flex;align-items:center;gap:10px;background:#fff4e5;border:1.5px solid #f5c48a;color:#8a4b08;border-radius:10px;padding:12px 16px;font-size:0.9rem;font-weight:700;margin-bottom:16px}
-  .deadline small{font-weight:500;color:#a8641c;margin-left:auto;font-size:0.8rem}
-  .closed{background:#fdecea;border-color:#f1a9a0;color:#a93226}
   .step-row{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
   .step{flex:1;min-width:160px;background:#fff;border-radius:10px;border:1px solid #dce6ef;padding:12px 14px;display:flex;align-items:flex-start;gap:10px}
   .step-num{width:24px;height:24px;border-radius:50%;background:#2e86c1;color:#fff;font-size:0.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
@@ -152,11 +149,6 @@
     🔒 <strong>비밀 보장:</strong> 응답 내용은 담당교사 외 비공개를 원칙으로 하며, 철저히 비밀이 보장됩니다.
   </div>
 
-  <div id="deadlineBox" class="deadline">
-    ⏰ 설문 마감: 2026. 12. 11.(금) 오후 1시
-    <small id="remain"></small>
-  </div>
-
   <div id="myStatus"></div>
 
   <div class="guide">
@@ -237,7 +229,6 @@
 /* ───────── 설정 ───────── */
 const BASE  = "https://docs.google.com/forms/d/e/1FAIpQLSe5daqgOtMvspcO6WE8YB8DiEMpeJ8cuaMgRygEEH6JOqc29g/viewform";
 const ENTRY = "entry.392076014";
-const DEADLINE = new Date("2026-12-11T13:00:00+09:00");   // 마감 시각
 const STORE_KEY = "afterschool2026_survey_v2";
 
 /* 전공 강사 명단: [이름, 구글폼 선택지 값(폼과 글자·띄어쓰기까지 동일해야 함)] */
@@ -279,7 +270,6 @@ function DG(g){ const p = P(g.id); return drawing[g.drawOnly ? g.grade : (p.draw
 function formUrl(val, embed){
   return BASE + "?" + (embed ? "embedded=true&" : "") + "usp=pp_url&" + ENTRY + "=" + encodeURIComponent(val);
 }
-const isClosed = () => new Date() >= DEADLINE;
 
 /* 그룹 상태: 'none' | 'major' | 'ask' | 'draw' | 'done' */
 function stage(g){
@@ -322,7 +312,7 @@ function renderStatus(){
       <div class="st-txt"><b>${g.label}</b> — 설문을 모두 마쳤습니다. 감사합니다!</div></div>`;
     return `<div class="st-box st-todo"><span class="st-tag">미완료</span>
       <div class="st-txt"><b>${g.label}</b> — 남은 항목: ${remaining(g).join(" / ")}</div>
-      <button class="st-go" onclick="openGroup('${g.id}')" ${isClosed() ? "disabled" : ""}>이어서 하기 →</button></div>`;
+      <button class="st-go" onclick="openGroup('${g.id}')">이어서 하기 →</button></div>`;
   }).join("");
 }
 
@@ -331,30 +321,28 @@ function renderHome(){
   renderStatus();
   const box = document.getElementById("groupSections");
   box.innerHTML = "";
-  const closed = isClosed();
   [1,2,3].forEach(gr => {
     const s = document.createElement("div");
     s.className = "section";
     s.innerHTML = `<div class="section-title">${gr}학년 전공</div><div class="grid"></div>`;
     const grid = s.querySelector(".grid");
-    groups.filter(g => g.grade === gr && !g.drawOnly).forEach(g => addCard(grid, g, closed));
+    groups.filter(g => g.grade === gr && !g.drawOnly).forEach(g => addCard(grid, g));
     box.appendChild(s);
   });
   const ds = document.createElement("div");
   ds.className = "section";
   ds.innerHTML = `<div class="section-title">드로잉만 수강한 학생 (전공 방과후 미참여)</div><div class="grid"></div>`;
-  groups.filter(g => g.drawOnly).forEach(g => addCard(ds.querySelector(".grid"), g, closed));
+  groups.filter(g => g.drawOnly).forEach(g => addCard(ds.querySelector(".grid"), g));
   box.appendChild(ds);
 }
 
-function addCard(grid, g, closed){
+function addCard(grid, g){
   {
       const st = stage(g), p = P(g.id);
       const names = g.drawOnly ? drawing[g.grade].list : g.list;
       const n = g.drawOnly ? (p.draw === "yes" ? p.drawSel.length : names.length) : g.list.length;
       const b = document.createElement("button");
       b.className = "gcard m-" + g.m;
-      b.disabled = closed;
       b.onclick = () => openGroup(g.id);
       const status = st === "done" ? "설문 완료"
                    : g.drawOnly && st === "draw" ? `${p.drawDone.length} / ${n} 완료`
@@ -366,7 +354,7 @@ function addCard(grid, g, closed){
         <div class="g-names">${names.map(x => x[0]).join(" · ")} 선생님</div>
         <div class="g-foot">
           <span class="g-count">${status}</span>
-          <span class="g-btn">${closed ? "마감" : st === "done" ? "결과 보기" : st === "none" ? "설문 시작 →" : "이어서 →"}</span>
+          <span class="g-btn">${st === "done" ? "결과 보기" : st === "none" ? "설문 시작 →" : "이어서 →"}</span>
         </div>`;
       grid.appendChild(b);
   }
@@ -378,7 +366,6 @@ let run = null;      // { kind, label, m, items:[{name,val,i}] }
 let idx = 0, loads = 0;
 
 function openGroup(gid){
-  if (isClosed()) return;
   G = groups.find(g => g.id === gid);
   if (!G) return;
   try { history.replaceState(null, "", "#" + gid); } catch(e){}
@@ -568,26 +555,10 @@ function goHome(){
   renderHome(); show("home");
 }
 
-/* ───────── 마감 표시 ───────── */
-function updateDeadline(){
-  const box = document.getElementById("deadlineBox"), rem = document.getElementById("remain");
-  const ms = DEADLINE - new Date();
-  if (ms <= 0) {
-    box.className = "deadline closed";
-    box.innerHTML = "⛔ 설문이 마감되었습니다. (2026. 12. 11.(금) 오후 1시 마감)";
-    goHome();
-    return false;
-  }
-  const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
-  rem.textContent = "남은 시간 " + (d > 0 ? d + "일 " : "") + h + "시간 " + m + "분";
-  return true;
-}
-const timer = setInterval(() => { if (!updateDeadline()) clearInterval(timer); }, 30000);
-
 /* ───────── 시작 ───────── */
 renderHome();
 show("home");
-if (updateDeadline()) {
+{
   const hashId = location.hash.slice(1);
   if (hashId && groups.some(g => g.id === hashId)) openGroup(hashId);
 }
